@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>User Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Poppins;
+background:linear-gradient(135deg,#eef5ff,#f9fbff);
+}
+
+/* card */
+.card{
+background:white;
+padding:45px;
+border-radius:18px;
+width:340px;
+text-align:center;
+box-shadow:0 20px 60px rgba(0,0,0,.12);
+animation:fade .6s ease;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+/* icon */
+.icon{
+font-size:42px;
+margin-bottom:10px;
+}
+
+/* title */
+h2{
+margin:10px 0 25px;
+color:#1565c0;
+font-weight:600;
+}
+
+/* input */
+input{
+width:92%;
+padding:14px;
+margin:12px 0;
+border-radius:10px;
+border:1px solid #d0d7de;
+outline:none;
+font-size:15px;
+transition:.2s;
+}
+
+input:focus{
+border-color:#1976d2;
+box-shadow:0 0 5px #90caf9;
+}
+
+/* button */
+button{
+width:95%;
+padding:14px;
+margin-top:12px;
+border:none;
+border-radius:10px;
+background:#1976d2;
+color:white;
+font-size:16px;
+font-weight:500;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:#125ab6;
+}
+
+/* hidden otp */
+#box{
+display:none;
+}
+
+/* footer */
+.footer{
+margin-top:15px;
+font-size:12px;
+color:#888;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="icon">👤</div>
+
+<h2>User Sign In</h2>
+
+<input id="phone" placeholder="Enter Mobile Number">
+<button onclick="sendOTP()">Send OTP</button>
+
+<div id="box">
+<input id="otp" placeholder="Enter OTP">
+<button onclick="verify()">Verify & Login</button>
+</div>
+
+<div class="footer">
+Secure OTP Authentication
+</div>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+
+function sendOTP(){
+ $.post("/send_otp",{phone:$("#phone").val()},function(){
+   $("#box").slideDown();
+ });
+}
+
+function verify(){
+ $.post("/verify_otp",
+ {phone:$("#phone").val(),otp:$("#otp").val()},
+ function(res){
+   if(res.status=="success"){
+     const next = new URLSearchParams(window.location.search).get("next");
+     window.location = next ? next : "/";
+   } else {
+     alert("Invalid OTP");
+   }
+ });
+}
+
+
+  
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Appointments</title>
+
+    <style>
+        body{
+            font-family:Arial;
+            background:#f5f7fb;
+            margin:0;
+            padding:40px;
+        }
+
+        .container{
+            max-width:1000px;
+            margin:auto;
+            background:white;
+            padding:25px;
+            border-radius:12px;
+            box-shadow:0 10px 25px rgba(0,0,0,.08);
+        }
+
+        h2{
+            margin-top:0;
+            color:#0d47a1;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:20px;
+        }
+
+        th, td{
+            padding:12px;
+            text-align:left;
+            border-bottom:1px solid #eee;
+        }
+
+        th{
+            background:#f2f6ff;
+        }
+
+        .status-pending{
+            color:#ff9800;
+            font-weight:600;
+        }
+
+        .status-cancelled{
+            color:#e53935;
+            font-weight:600;
+        }
+
+        .status-confirmed{
+            color:#4caf50;
+            font-weight:600;
+        }
+
+        .btn{
+            padding:8px 12px;
+            border:none;
+            border-radius:6px;
+            cursor:pointer;
+            font-size:13px;
+        }
+
+        .cancel{
+            background:#e53935;
+            color:white;
+        }
+
+        .back{
+            display:inline-block;
+            margin-top:20px;
+            text-decoration:none;
+            color:#1976d2;
+            font-weight:600;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>📅 My Appointments</h2>
+
+    {% if appointments %}
+
+    <table>
+        <tr>
+            <th>Doctor</th>
+            <th>Specialization</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+            <th>Patient</th>
+            <th>Action</th>
+        </tr>
+
+        {% for a in appointments %}
+        <tr>
+            <td>{{ a[6] }}</td>
+            <td>{{ a[7] }}</td>
+            <td>{{ a[3] }}</td>
+            <td>{{ a[4] }}</td>
+
+            <td>
+                {% if a[5] == "Pending" %}
+                    <span class="status-pending">Pending</span>
+                {% elif a[5] == "Cancelled" %}
+                    <span class="status-cancelled">Cancelled</span>
+                {% elif a[5] == "Confirmed" %}
+                    <span class="status-confirmed">Confirmed</span>
+                {% else %}
+                    {{ a[5] }}
+                {% endif %}
+            </td>
+
+            <td>{{ a[1] }}</td>
+
+            <td>
+                {% if a[5] != "Cancelled" %}
+                <form method="POST" action="/cancel_appointment/{{ a[0] }}" 
+                      onsubmit="return confirm('Cancel this appointment?')">
+                    <button class="btn cancel" type="submit">Cancel</button>
+                </form>
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+        <p>No appointments found.</p>
+    {% endif %}
+
+    <a class="back" href="/">← Back to Home</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Doctor Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Poppins;
+background:linear-gradient(135deg,#e3f2fd,#f8fbff);
+}
+
+/* container */
+.card{
+background:white;
+padding:45px;
+border-radius:18px;
+width:340px;
+text-align:center;
+box-shadow:0 20px 60px rgba(0,0,0,.12);
+animation:fade .6s ease;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+/* icon */
+.icon{
+font-size:45px;
+margin-bottom:10px;
+}
+
+/* heading */
+h2{
+margin:10px 0 25px;
+color:#1976d2;
+font-weight:600;
+}
+
+/* inputs */
+input{
+width:92%;
+padding:14px;
+margin:12px 0;
+border-radius:10px;
+border:1px solid #d0d7de;
+outline:none;
+font-size:15px;
+transition:.2s;
+}
+
+input:focus{
+border-color:#1976d2;
+box-shadow:0 0 5px #90caf9;
+}
+
+/* button */
+button{
+width:95%;
+padding:14px;
+margin-top:12px;
+border:none;
+border-radius:10px;
+background:#1976d2;
+color:white;
+font-size:16px;
+font-weight:500;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:#1565c0;
+}
+
+/* link */
+a{
+display:block;
+margin-top:15px;
+text-decoration:none;
+color:#1976d2;
+font-size:14px;
+}
+
+a:hover{
+text-decoration:underline;
+}
+
+/* footer */
+.footer{
+margin-top:15px;
+font-size:12px;
+color:#888;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="icon">🩺</div>
+
+<h2>Doctor Login</h2>
+
+<form method="POST" action="/login_doctor">
+<input name="email" placeholder="Email">
+<input type="password" name="password" placeholder="Password">
+<button>Sign In</button>
+</form>
+
+<a href="/doctor_register">Register as Doctor</a>
+
+<div class="footer">
+Hospital Management System
+</div>
+
+</div>
+
+</body>
+</html>

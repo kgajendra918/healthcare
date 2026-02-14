@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>HealthCare</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body{margin:0;font-family:Poppins;background:#f6f9fc;}
+nav{position:sticky;top:0;background:white;padding:15px 50px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,0.1);z-index:999;}
+.logo{font-size:22px;font-weight:700;color:#4facfe;}
+.menu a{margin-left:25px;text-decoration:none;color:#333;font-weight:500;}
+.hero{display:flex;justify-content:space-between;align-items:center;padding:80px 60px;background:linear-gradient(135deg,#4facfe,#00f2fe);color:white;}
+.section{padding:60px;text-align:center;}
+.cards{display:flex;justify-content:center;flex-wrap:wrap;gap:25px;}
+.card{background:white;padding:20px;border-radius:12px;width:230px;box-shadow:0 5px 20px rgba(0,0,0,0.1);transition:.3s;}
+.card:hover{transform:translateY(-10px);}
+.card img{width:100%;height:200px;object-fit:cover;border-radius:10px;}
+.btn-link{
+  display:block;
+  margin-top:10px;
+  padding:10px;
+  background:#4facfe;
+  color:white;
+  text-decoration:none;
+  border-radius:8px;
+  font-weight:500;
+}
+.btn-link:hover{background:#2e86ff;}
+footer{background:#333;color:white;text-align:center;padding:25px;margin-top:40px;}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">HealthCare</div>
+
+  <!-- ✅ correct tag is img (optional logo) -->
+  <img src="{{ url_for('static', filename='images/healthcare_logo.png') }}" alt="HealthCare Logo" style="height:40px;">
+
+  <div class="menu">
+    <a href="/">Home</a>
+    <a href="#doctors">Doctors</a>
+    <a href="/user_login">User Login</a>
+    <a href="/doctor_login">Doctor Login</a>
+  </div>
+</nav>
+
+<!-- ✅ LAST APPOINTMENT STATUS BANNER -->
+{% if session.get("user") and last_appt %}
+<div style="max-width:1100px;margin:15px auto;background:#fff;padding:14px 18px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.08);overflow:auto;">
+
+  <span style="font-weight:700;">Your last booking:</span>
+  Dr. {{ last_appt[3] }} ({{ last_appt[4] }}) |
+  {{ last_appt[0] }} | {{ last_appt[1] }} |
+
+  <span style="font-weight:700;">Status:</span>
+
+  {% if last_appt[2] == 'Confirmed' %}
+    <span style="padding:4px 10px;border-radius:999px;background:#d4edda;color:#155724;font-weight:700;">Confirmed</span>
+  {% elif last_appt[2] == 'Pending' %}
+    <span style="padding:4px 10px;border-radius:999px;background:#fff3cd;color:#856404;font-weight:700;">Pending</span>
+  {% else %}
+    <span style="padding:4px 10px;border-radius:999px;background:#f8d7da;color:#721c24;font-weight:700;">{{ last_appt[2] }}</span>
+  {% endif %}
+
+  <a href="/my_appointments" style="float:right;text-decoration:none;color:#1976d2;font-weight:700;">
+    View All →
+  </a>
+
+</div>
+{% endif %}
+
+<div class="hero">
+  <div>
+    <h1>Find Best Doctors Near You</h1>
+    <p>Book appointments instantly with top specialists</p>
+  </div>
+</div>
+
+<div class="section" id="doctors">
+  <h2>Our Specialists</h2>
+
+  <div class="cards">
+    {% for doc in doctors %}
+    <div class="card">
+      <img src="{{ url_for('static', filename=doc[5].split('static/')[1]) }}">
+      <h3>{{ doc[1] }}</h3>
+      <p>{{ doc[4] }}</p>
+      <a class="btn-link" href="{{ url_for('consult_page', doctor_id=doc[0]) }}">Consult</a>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<footer>
+  © 2026 Healthcare System
+</footer>
+
+</body>
+</html>

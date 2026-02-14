@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Consult with {{ doctor[1] }}</title>
+  <style>
+    body{
+      font-family: Arial, sans-serif;
+      background:#f5f7fb;
+      margin:0;
+      padding:30px;
+    }
+    .card{
+      max-width:520px;
+      margin:auto;
+      background:white;
+      padding:25px;
+      border-radius:14px;
+      box-shadow:0 10px 30px rgba(0,0,0,.10);
+    }
+    .doc{
+      display:flex;
+      gap:15px;
+      align-items:center;
+      margin-bottom:15px;
+    }
+    .doc img{
+      width:90px;
+      height:90px;
+      border-radius:12px;
+      object-fit:cover;
+      border:1px solid #ddd;
+    }
+    h2{ margin:0 0 8px; color:#0d47a1; }
+    .muted{ color:#555; margin:4px 0; }
+    .btn{
+      display:inline-block;
+      padding:12px 16px;
+      background:#1976d2;
+      color:white;
+      text-decoration:none;
+      border:none;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:600;
+    }
+    .btn:hover{ background:#125ab6; }
+    input, textarea{
+      width:100%;
+      padding:12px;
+      margin-top:8px;
+      border-radius:10px;
+      border:1px solid #d0d7de;
+      outline:none;
+      font-size:14px;
+    }
+    textarea{ resize:vertical; }
+    .row{ margin-top:12px; }
+    .back{
+      display:inline-block;
+      margin-top:14px;
+      text-decoration:none;
+      color:#1976d2;
+      font-weight:600;
+    }
+    .back:hover{ text-decoration:underline; }
+  </style>
+</head>
+
+<body>
+  {% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div style="background:#fff3cd;color:#856404;padding:12px;border-radius:10px;margin:15px 0;font-weight:700;">
+      {% for msg in messages %} {{ msg }} {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+
+  <div class="card">
+    <h2>Consultation with {{ doctor[1] }}</h2>
+
+    <div class="doc">
+      <img src="{{ url_for('static', filename=doctor[5].split('static/')[1]) }}" alt="Doctor">
+      <div>
+        <div class="muted"><b>Specialization:</b> {{ doctor[4] }}</div>
+        <div class="muted"><b>Email:</b> {{ doctor[2] }}</div>
+      </div>
+    </div>
+
+    <!-- ✅ Appointment Booking Form (connects to your app.py /book_appointment) -->
+    <form action="{{ url_for('book_appointment') }}" method="POST">
+
+      <!-- MUST: doctor_id hidden -->
+      <input type="hidden" name="doctor_id" value="{{ doctor[0] }}">
+
+      <div class="row">
+        <label>Patient Name</label>
+        <input type="text" name="patient_name" placeholder="Enter your name" required>
+      </div>
+
+      <div class="row">
+        <label>Mobile Number</label>
+        
+      </div>
+
+      <div class="row">
+        <label>Select Date</label>
+        <input type="date" name="date" required>
+      </div>
+
+      <div class="row">
+        <label>Select Time</label>
+        <input type="time" name="time" required>
+      </div>
+
+      <div class="row">
+        <label>Describe your problem (optional)</label>
+        <textarea name="problem" rows="4" placeholder="Write your health issue here..."></textarea>
+      </div>
+
+      <div class="row" style="margin-top:16px;">
+        <button class="btn" type="submit">Book Appointment</button>
+      </div>
+
+    </form>
+
+    <!-- ✅ Back link fixed: your doctors route is /doctors and function name is doctors -->
+    <a class="back" href="{{ url_for('doctors') }}">← Back to Doctors List</a>
+
+    <!-- NOTE:
+      Video call button removed because app.py lo video_call route ledu.
+      If you want, I'll add video_call route + template next.
+    -->
+  </div>
+
+</body>
+
+
+</html>

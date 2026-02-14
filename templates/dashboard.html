@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <style>
+    body{font-family:Arial;margin:0;padding:30px;background:#f5f7fb;}
+    .box{max-width:800px;margin:auto;background:#fff;padding:25px;border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,.08);}
+    a{display:inline-block;margin-right:15px;text-decoration:none;color:#1976d2;font-weight:700;}
+  </style>
+</head>
+<body>
+
+<div class="box">
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div style="background:#d4edda;color:#155724;padding:12px;border-radius:8px;margin-bottom:15px;text-align:center;font-weight:700;">
+      {% for msg in messages %} {{ msg }} {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<h1>Welcome {{ name }}</h1>
+
+<!-- ✅ USER LINKS ONLY -->
+{% if session.get("user") %}
+  <a href="/my_appointments">📅 My Appointments</a>
+
+{% elif session.get("doctor") %}
+  <a href="/doctor_appointments">🩺 View Bookings</a>
+{% endif %}
+
+
+<a href="/logout">Logout</a>
+
+</div>
+
+</body>
+</html>
+
